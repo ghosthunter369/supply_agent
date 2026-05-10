@@ -1,0 +1,40 @@
+agent:
+  session_ttl_hours: 24
+  max_iterations: 12
+  enable_memory: true
+
+llm:
+  model: claude-sonnet-4-20250514
+  max_tokens: 2048
+  temperature: 0.3
+  retry_attempts: 3
+
+memory:
+  dimensions: 1536
+  max_capacity: 50000
+  persist_path: ./data/memory.db
+
+tools:
+  supplier_risk_scorer:
+    enabled: true
+    cache_ttl_minutes: 30
+  news_intelligence_fetcher:
+    enabled: true
+    sources:
+      - reuters
+      - bloomberg
+      - scmp
+      - ft
+  logistic_route_optimizer:
+    enabled: true
+  financial_health_analyzer:
+    enabled: true
+  geopolitical_risk_mapper:
+    enabled: true
+  inventory_projector:
+    enabled: true
+
+graph:
+  max_depth: 8
+  beam_width: 4
+  prune_threshold: 0.25
